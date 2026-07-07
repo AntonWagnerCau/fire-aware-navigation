@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Understanding Fire Through Thermal Radiation Fields for Mobile Robots - Wagner, Rao, Xiao, Pirk">
+  <meta name="description" content="Mobile robots understand fire by building real-time thermal radiation fields from depth and thermal images, enabling collision-free, thermally safe navigation.">
+  <meta name="keywords" content="thermal radiation field, fire-aware navigation, mobile robots, Stefan-Boltzmann law, thermal sensing, Boston Dynamics Spot, path planning, firefighting robots, IROS 2026">
+  <meta name="author" content="Anton R. Wagner, Madhan B. Rao, Xuesu Xiao, Sören Pirk">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VCAI Lab, Kiel University · RobotiXX Lab, George Mason University">
+  <meta property="og:title" content="Understanding Fire Through Thermal Radiation Fields for Mobile Robots">
+  <meta property="og:description" content="Mobile robots understand fire by building real-time thermal radiation fields from depth and thermal images, enabling collision-free, thermally safe navigation.">
+  <meta property="og:url" content="https://antonwagnercau.github.io/fire-aware-navigation/">
+  <meta property="og:image" content="https://antonwagnercau.github.io/fire-aware-navigation/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Boston Dynamics Spot robot approaching a controlled propane fire during navigation experiments.">
+  <meta property="article:published_time" content="2026-01-01T00:00:00.000Z">
+  <meta property="article:author" content="Anton R. Wagner">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="fire-aware navigation">
+  <meta property="article:tag" content="thermal radiation field">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Understanding Fire Through Thermal Radiation Fields for Mobile Robots">
+  <meta name="twitter:description" content="Mobile robots understand fire by building real-time thermal radiation fields from depth and thermal images, enabling collision-free, thermally safe navigation.">
+  <meta name="twitter:image" content="https://antonwagnercau.github.io/fire-aware-navigation/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="A Boston Dynamics Spot robot approaching a controlled propane fire during navigation experiments.">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Understanding Fire Through Thermal Radiation Fields for Mobile Robots">
+  <meta name="citation_author" content="Wagner, Anton R.">
+  <meta name="citation_author" content="Rao, Madhan B.">
+  <meta name="citation_author" content="Xiao, Xuesu">
+  <meta name="citation_author" content="Pirk, Sören">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)">
+  <meta name="citation_arxiv_id" content="2602.19108">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2602.19108">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#e0331a">
+  <meta name="msapplication-TileColor" content="#e0331a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Understanding Fire Through Thermal Radiation Fields for Mobile Robots | IROS 2026</title>
+
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="256x256" href="static/images/favicon-256.png">
+  <link rel="apple-touch-icon" href="static/images/favicon-256.png">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Understanding Fire Through Thermal Radiation Fields for Mobile Robots",
+    "description": "Mobile robots understand fire by building real-time thermal radiation fields from depth and thermal images, enabling collision-free, thermally safe navigation.",
+    "author": [
+      { "@type": "Person", "name": "Anton R. Wagner", "affiliation": { "@type": "Organization", "name": "Kiel University" } },
+      { "@type": "Person", "name": "Madhan B. Rao", "affiliation": { "@type": "Organization", "name": "George Mason University" } },
+      { "@type": "Person", "name": "Xuesu Xiao", "affiliation": { "@type": "Organization", "name": "George Mason University" } },
+      { "@type": "Person", "name": "Sören Pirk", "affiliation": { "@type": "Organization", "name": "Kiel University" } }
+    ],
+    "datePublished": "2026",
+    "publisher": { "@type": "Organization", "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)" },
+    "url": "https://antonwagnercau.github.io/fire-aware-navigation/",
+    "sameAs": "https://arxiv.org/abs/2602.19108",
+    "image": "https://antonwagnercau.github.io/fire-aware-navigation/static/images/social_preview.png",
+    "keywords": ["thermal radiation field", "fire-aware navigation", "mobile robots", "Stefan-Boltzmann law", "firefighting robots"],
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- More Works Dropdown -->
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="Related work from our group">
+      <i class="fas fa-flask"></i>
+      More Works
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>Related Work</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        <!-- Cross-link to the companion paper (sibling deployment under the same domain). -->
+        <a href="../faas/" class="work-item">
+          <div class="work-info">
+            <h5>Fire as a Service: Augmenting Robot Simulators with Thermally and Visually Accurate Fire Dynamics</h5>
+            <p>An asynchronous co-simulation framework that adds thermally and visually accurate fire to robot simulators.</p>
+            <span class="work-venue">IROS 2026</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Understanding Fire Through Thermal Radiation Fields for Mobile Robots</h1>
+            <div class="is-size-5 publication-authors">
+              <!-- Author homepages can be added by wrapping each name in <a href="...">. -->
+              <span class="author-block">Anton R. Wagner<sup>1</sup>,</span>
+              <span class="author-block">Madhan B. Rao<sup>2</sup>,</span>
+              <span class="author-block">Xuesu Xiao<sup>2</sup>,</span>
+              <span class="author-block">Sören Pirk<sup>1</sup></span>
+            </div>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>1</sup>VCAI Lab, Kiel University, Germany&nbsp;&nbsp;&nbsp;<sup>2</sup>RobotiXX Lab, George Mason University, USA</span>
+              <br>
+              <span class="author-block">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2026</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2602.19108" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2602.19108" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://youtu.be/BsllSIfGtik" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span>
+                    <span>Video</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaser -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <img src="static/images/teaser.jpg" alt="Experimental setup: a Boston Dynamics Spot robot approaching a controlled propane fire, equipped with depth and thermal sensors." style="width:100%;border-radius:8px;">
+        <h2 class="subtitle has-text-centered">
+          Experimental setup with the Boston Dynamics Spot robot approaching a controlled fire generated by a
+          propane-based fire training device. The robot is equipped with depth and thermal sensors to perceive the
+          environment and construct a <b>thermal radiation field</b> for fire-aware navigation.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Safely moving through environments affected by fire is a critical capability for autonomous mobile robots
+              deployed in disaster response. In this work, we present a novel approach for mobile robots to understand fire
+              through building real-time <b>thermal radiation fields</b>. We register depth and thermal images to obtain a 3D
+              point cloud annotated with temperature values. From these data, we identify fires and use the
+              <b>Stefan–Boltzmann law</b> to approximate the thermal radiation in empty spaces. This enables the construction
+              of a continuous thermal radiation field over the environment. We show that this representation can be used for
+              robot navigation, where we embed thermal constraints into the cost map to compute collision-free and thermally
+              safe paths. We validate our approach on a Boston Dynamics Spot robot in controlled experimental settings. Our
+              experiments demonstrate the robot's ability to avoid hazardous regions while still reaching navigation goals.
+              Our approach paves the way toward mobile robots that can be autonomously deployed in fire-affected environments,
+              with potential applications in search-and-rescue, firefighting, and hazardous material response.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video -->
+  <section class="hero is-small is-light">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3 has-text-centered">Video</h2>
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <div class="publication-video">
+              <iframe src="https://www.youtube.com/embed/BsllSIfGtik" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method Overview -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Method Overview</h2>
+          <img src="static/images/pipeline.png" alt="Pipeline: stereo depth and thermal sensing produce a thermally annotated point cloud, from which the fire is localized and a Stefan-Boltzmann radiation field is estimated for fire-aware navigation." style="width:100%;border-radius:8px;background:#fff;">
+          <h2 class="subtitle has-text-centered" style="margin-top:0.75rem;">
+            We use stereo depth and thermal sensor data to capture a fire (a) and compute a thermally annotated point
+            cloud (b). We take the highest-temperature points and project them into a 2D grid (c), then use the
+            Stefan–Boltzmann law to estimate the heat decay of the fire (d). Finally, we integrate the resulting thermal
+            occupancy map with a common spatial occupancy map for fire-aware robot navigation (e).
+          </h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contributions -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Contributions</h2>
+          <div class="content has-text-left">
+            <ol>
+              <li>We register thermal and depth sensor images on a legged robot to produce 3D point clouds annotated with temperature measurements.</li>
+              <li>We detect and localize a fire by clustering high-temperature 3D points.</li>
+              <li>We construct a continuous free-space radiative heat-flux field using a Stefan–Boltzmann-based power estimate, and inject it directly into an A*-based planner for collision-free, thermally safe navigation.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results carousel -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <h2 class="title is-3 has-text-centered">Results</h2>
+        <div id="results-carousel" class="carousel results-carousel">
+          <div class="item">
+            <img src="static/images/navigation.jpg" alt="Fire-aware navigation results for the Spot robot under different safety margins." loading="lazy"/>
+            <h2 class="subtitle has-text-centered">
+              Fire-aware navigation: with no fire the robot walks over the training device (a–d); with a larger safety
+              margin it routes further from the fire (e–h); with a smaller margin it takes a closer path (i–l).
+            </h2>
+          </div>
+          <div class="item">
+            <img src="static/images/wall_experiment.jpg" alt="Thermal occlusion experiment: the robot re-plans around a fire hidden behind a wall." loading="lazy"/>
+            <h2 class="subtitle has-text-centered">
+              Thermal occlusion: when a wall blocks the fire source, the approach dynamically re-plans a path that also
+              respects the hazardous space adjacent to the wall; thermal images show measured temperatures along the path.
+            </h2>
+          </div>
+          <div class="item">
+            <img src="static/images/temp_field.jpg" alt="Thermal radiation profile shown as colored points over a LiDAR scan of the scene." loading="lazy"/>
+            <h2 class="subtitle has-text-centered">
+              Thermal radiation profile of our model: radiation values from the thermal radiation field (colored points)
+              overlaid on a LiDAR scan of the scene (grey points).
+            </h2>
+          </div>
+          <div class="item">
+            <img src="static/images/registration.jpg" alt="Registration result: RGB frames with a color-coded thermal overlay, with a zoomed-in detail view." loading="lazy"/>
+            <h2 class="subtitle has-text-centered">
+              Depth–thermal registration: the Spot's RGB frames (shown in grayscale) with a color-coded thermal overlay,
+              alongside a zoomed-in view showing the alignment detail.
+            </h2>
+          </div>
+          <div class="item">
+            <img src="static/images/flame_on.jpg" alt="Experimental setup with the fire source off and on, and the corresponding onboard thermal images." loading="lazy"/>
+            <h2 class="subtitle has-text-centered">
+              Experimental setup with the fire source off (a) and on (b), with the corresponding onboard thermal images
+              (c, d) showing the temperatures measured by the robot's thermal camera.
+            </h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@inproceedings{wagner2026thermalradiation,
+  title     = {Understanding Fire Through Thermal Radiation Fields for Mobile Robots},
+  author    = {Wagner, Anton R. and Rao, Madhan B. and Xiao, Xuesu and Pirk, S{\"o}ren},
+  booktitle = {2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2026},
+  organization = {IEEE}
+}</code></pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+              Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  </main>
+</body>
+</html>
